@@ -1,0 +1,56 @@
+import random
+
+print("📶 Internet Support Chatbot")
+print("Describe your Wi-Fi or internet problem below.")
+print("Type 'exit' or 'quit' to end the chat.\n")
+
+general_responses = [
+    "Sorry you're running into trouble. Can you tell me a bit more?",
+    "I understand, that sounds annoying. When did this start happening?",
+    "Thanks for explaining. Is this the first time you've seen this issue?",
+]
+
+connection_responses = [
+    "It sounds like a connection issue. Is this happening on one device or all of them?",
+    "Got it. Are other devices able to connect to the internet, or is everything offline?",
+]
+
+troubleshooting_responses = [
+    "One thing to try is restarting your router. Unplug it for 10 seconds, then plug it back in.",
+    "You can also try turning Wi-Fi off and back on again on your device.",
+    "If possible, try moving closer to the router to see if the signal improves.",
+]
+
+closing_responses = [
+    "Glad to hear it's working better now!",
+    "Nice, sounds like the issue is mostly resolved.",
+    "Happy I could help a bit. ",
+]
+
+while True:
+    user_input = input("You: ").strip()
+    user_lower = user_input.lower()
+
+    if user_lower in ["exit", "quit"]:
+        print("\nSupport Bot: Thanks for chatting with me. Hope your connection stays stable! ")
+        break
+
+    if any(word in user_lower for word in ["problem", "issue", "error", "broken", "not working"]):
+        bot_reply = random.choice(general_responses)
+
+    elif any(word in user_lower for word in ["wifi", "wi-fi", "wi fi", "internet", "connection", "network"]):
+        bot_reply = random.choice(connection_responses)
+
+    elif any(word in user_lower for word in ["slow", "lag", "buffer", "buffering", "disconnect", "dropped"]):
+        bot_reply = "Okay, so things are slow or cutting out. Does this happen at certain times of day, or all the time?"
+
+    elif any(word in user_lower for word in ["restart", "reboot", "reset", "turned it off", "turned it on"]):
+        bot_reply = random.choice(troubleshooting_responses)
+
+    elif any(word in user_lower for word in ["thanks", "thank you", "that helped", "fixed", "working now"]):
+        bot_reply = random.choice(closing_responses)
+
+    else:
+        bot_reply = "Thanks for the info. Is this mainly a Wi-Fi problem, or something else on your device?"
+
+    print(f"Support Bot: {bot_reply}\n")
